@@ -12,10 +12,10 @@ type TypeRow = {
 };
 
 const display: TypeRow[] = [
-  { token: "display", className: "text-display", sample: "Tu aroma.", spec: "46–79px fluido · 1.02 · −0.04em", use: "H1 del hero" },
-  { token: "h1", className: "text-h1", sample: "Tu lugar en el mundo.", spec: "58px · 1 · −0.035em", use: "H1 fijo en desktop" },
-  { token: "h2", className: "text-h2", sample: "¿Qué necesitás hoy?", spec: "38px · 1.08 · −0.026em", use: "Títulos de sección" },
-  { token: "h2-sm", className: "text-h2-sm", sample: "Tu bolsa de prueba", spec: "30px · 1.08 · −0.02em", use: "Diálogos, H2 móvil" },
+  { token: "display", className: "text-display", sample: "Tu aroma.", spec: "46–79px fluido · 1.02 · −0.03em", use: "H1 del hero" },
+  { token: "h1", className: "text-h1", sample: "Tu lugar en el mundo.", spec: "58px · 1 · −0.025em", use: "H1 fijo en desktop" },
+  { token: "h2", className: "text-h2", sample: "¿Qué necesitás hoy?", spec: "38px · 1.08 · −0.02em", use: "Títulos de sección" },
+  { token: "h2-sm", className: "text-h2-sm", sample: "Tu bolsa de prueba", spec: "30px · 1.08 · −0.015em", use: "Diálogos, H2 móvil" },
   { token: "h3", className: "text-h3", sample: "Bosque Aromático", spec: "23px · 1.1", use: "Nombre de producto, numerales" },
   { token: "h4", className: "text-h4", sample: "Recargas y bidones", spec: "19px · 1.15", use: "Card de categoría, caption" },
 ];
@@ -67,7 +67,7 @@ function TypeSection() {
       intro={
         <>
           <p>
-            Dos familias con roles fijos. Fraunces, una serif con ejes ópticos, para todo lo
+            Dos familias con roles fijos. Newsreader, una serif con ejes ópticos, para todo lo
             que es título o nombre, siempre en peso 400. Inter para cuerpo, botones y etiquetas.
           </p>
           <p>
@@ -118,7 +118,7 @@ function TypeSection() {
           head={["Regla", "Por qué"]}
           rows={[
             ["Serif solo en títulos y nombres, nunca en botones (una excepción: la caption del hero).", "Si la serif aparece en UI deja de señalar jerarquía."],
-            ["Peso 400 en toda la serif.", "Fraunces en bold pierde el contraste de trazo que le da carácter."],
+            ["Peso 400 en toda la serif.", "Newsreader en bold pierde el contraste de trazo que le da carácter."],
             ["Nada por debajo de 10px en móvil.", "El prototipo bajaba a 7px. Cambio deliberado por legibilidad."],
             ["Una etiqueta en mayúscula nunca supera los 10px.", "Si necesita ser más grande, no es etiqueta, es título."],
             ["Líneas de texto corrido de menos de 70 caracteres.", "Los párrafos usan max-w-prose."],

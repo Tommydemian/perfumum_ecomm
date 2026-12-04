@@ -152,4 +152,5 @@ export const products: Product[] = [
   },
 ];
 
-export const WHATSAPP_URL = "https://wa.me/541136020075";
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "541136020075";
+export const WHATSAPP_URL = `https://wa.me/${whatsappNumber}`;

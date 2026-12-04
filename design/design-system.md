@@ -83,7 +83,7 @@ Dos familias, con roles fijos:
 - **Serif para todo lo que es título o nombre.** H1, H2, H3, nombre de producto, numerales de los pasos, y el único botón serif (el de la caption del hero). Peso siempre 400. Nunca bold.
 - **Sans para todo lo demás.** Cuerpo, botones, navegación, etiquetas, metadatos.
 
-El prototipo usaba Georgia y Arial porque era un HTML suelto. **Decisión tomada (04/12/2026):** Fraunces (eje óptico, peso 400) para la serif e Inter para la sans, cargadas con `next/font` y expuestas como `font-serif` y `font-sans`.
+El prototipo usaba Georgia y Arial porque era un HTML suelto. **Decisión tomada (04/12/2026):** Newsreader (eje óptico, peso 400) para la serif e Inter para la sans, cargadas con `next/font` y expuestas como `font-serif` y `font-sans`.
 
 ### Jerarquía
 
@@ -93,9 +93,9 @@ El prototipo tiene 24 tamaños distintos de `font-size`. Los colapso en 12 nivel
 
 | Nivel | Tamaño | Interlineado | Tracking | Dónde |
 |---|---|---|---|---|
-| `display` | fluido 46–79px | 1.02 | -0.04em | H1 del hero. En desktop el prototipo lo fija en 58px |
-| `h2` | 38px | 1.08 | -0.026em | Títulos de sección, bloque de recargas |
-| `h2-sm` | 30px | 1.08 | -0.02em | Títulos de diálogo, H2 en móvil |
+| `display` | fluido 46–79px | 1.02 | -0.03em | H1 del hero. En desktop el prototipo lo fija en 58px |
+| `h2` | 38px | 1.08 | -0.02em | Títulos de sección, bloque de recargas |
+| `h2-sm` | 30px | 1.08 | -0.015em | Títulos de diálogo, H2 en móvil |
 | `h3` | 23px | 1.1 | 0 | Nombre de producto, numerales 01/02/03 |
 | `h4` | 19px | 1.15 | 0 | Título de card de categoría, botón serif de la caption |
 
@@ -263,7 +263,7 @@ Para que quede explícito:
 3. Veinticuatro tamaños de fuente → doce niveles.
 4. Espaciado arbitrario → grilla de 4px.
 5. Piso de 10px en móvil para texto; el prototipo baja a 7px.
-6. Georgia/Arial → Fraunces + Inter.
+6. Georgia/Arial → Newsreader + Inter.
 7. Estados faltantes listados en la sección 7.
 
 Todo lo demás es fiel al prototipo.

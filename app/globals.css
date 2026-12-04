@@ -138,22 +138,22 @@
 
   /* Typefaces */
   --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), Fraunces, Georgia, serif;
+  --font-serif: var(--font-newsreader), Newsreader, Georgia, serif;
   --font-heading: var(--font-serif);
 
   /* Type scale: serif display */
   --text-display: clamp(2.875rem, 5.5vw, 4.9375rem);
   --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.04em;
+  --text-display--letter-spacing: -0.03em;
   --text-h1: 3.625rem;
   --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.035em;
+  --text-h1--letter-spacing: -0.025em;
   --text-h2: 2.375rem;
   --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.026em;
+  --text-h2--letter-spacing: -0.02em;
   --text-h2-sm: 1.875rem;
   --text-h2-sm--line-height: 1.08;
-  --text-h2-sm--letter-spacing: -0.02em;
+  --text-h2-sm--letter-spacing: -0.015em;
   --text-h3: 1.4375rem;
   --text-h3--line-height: 1.1;
   --text-h3--letter-spacing: 0em;
