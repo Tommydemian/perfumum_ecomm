@@ -1,26 +1,275 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ------------------------------------------------------------------
+ * PERFUMUMBUE design tokens
+ * Source of truth: design/design-system.md
+ * Layer 1 (:root)  raw brand values
+ * Layer 2 (:root)  shadcn semantic aliases mapped onto the brand
+ * Layer 3 (@theme) Tailwind utilities for both
+ * ------------------------------------------------------------------ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Brand palette */
+  --ink: #24251f;
+  --ink-2: #20201e;
+  --ink-soft: #55584d;
+  --ink-muted: #6d6d62;
+  --wine: #663d39;
+  --paper: #faf8f3;
+  --line: #dcd8ce;
+  --line-strong: #95988b;
+  --surface-1: #efeee5;
+  --surface-2: #eeede7;
+  --surface-3: #e8e8df;
+  --surface-4: #e6e8de;
+  --surface-deep: #ddd8ca;
+  --olive: #34382e;
+  --on-ink: #eeeee5;
+  --on-ink-muted: #b9bcb0;
+  --scrim: #181d18aa;
+  --focus: #966f47;
+  --error: #8a2929;
+  --white: #ffffff;
+
+  /* shadcn semantic aliases */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--white);
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-3);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--wine);
+  --accent-foreground: var(--white);
+  --destructive: var(--error);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--focus);
+  --radius: 0px;
+  --chart-1: var(--ink);
+  --chart-2: var(--wine);
+  --chart-3: var(--ink-muted);
+  --chart-4: var(--line-strong);
+  --chart-5: var(--surface-deep);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--surface-3);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--focus);
 }
 
 @theme inline {
+  /* shadcn semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand colors as utilities: bg-paper, text-ink, border-line, … */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-wine: var(--wine);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-surface-deep: var(--surface-deep);
+  --color-olive: var(--olive);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --color-scrim: var(--scrim);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  /* Radius: square by default, pills only */
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --radius-pill: 9999px;
+
+  /* Typefaces */
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Fraunces, Georgia, serif;
+  --font-heading: var(--font-serif);
+
+  /* Type scale: serif display */
+  --text-display: clamp(2.875rem, 5.5vw, 4.9375rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: 3.625rem;
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h2: 2.375rem;
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.026em;
+  --text-h2-sm: 1.875rem;
+  --text-h2-sm--line-height: 1.08;
+  --text-h2-sm--letter-spacing: -0.02em;
+  --text-h3: 1.4375rem;
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: 0em;
+  --text-h4: 1.1875rem;
+  --text-h4--line-height: 1.15;
+  --text-h4--letter-spacing: 0em;
+
+  /* Type scale: sans body and UI */
+  --text-body-lg: 0.9375rem;
+  --text-body-lg--line-height: 1.7;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.5;
+  --text-ui: 0.75rem;
+  --text-ui--line-height: 1.3;
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.4;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.4;
+  --text-tag: 0.5625rem;
+  --text-tag--line-height: 1;
+
+  /* Tracking for uppercase labels */
+  --tracking-label: 0.2em;
+  --tracking-label-sm: 0.13em;
+  --tracking-label-xs: 0.08em;
+  --tracking-wide: 0.14em;
+
+  /* Layout */
+  --container-page: 90rem;
+  --container-dialog: 53.125rem;
+  --container-search: 40.625rem;
+  --container-prose: 21.875rem;
+  --spacing-gutter: 4%;
+  --spacing-section: 3.25rem;
+  --spacing-section-sm: 2rem;
+
+  /* Component sizes */
+  --spacing-control: 2.875rem;
+  --spacing-control-sm: 2.75rem;
+  --spacing-product-photo: 17.5rem;
+  --spacing-category-image: 12.8125rem;
+
+  /* Elevation and motion */
+  --shadow-float: 0 3px 14px rgb(0 0 0 / 0.07);
+  --ease-image: ease;
+  --animate-none: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    @apply bg-paper text-body text-ink;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal text-balance;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-focus outline-offset-4;
+  }
+
+  ::selection {
+    @apply bg-wine text-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility packshot {
+  /* Product cut-outs: blend the photo's white onto the tinted surface */
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
