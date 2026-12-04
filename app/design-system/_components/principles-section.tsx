@@ -20,7 +20,7 @@ const principles = [
   },
   {
     title: "Serif para nombrar, sans para operar",
-    body: "Títulos y nombres de producto en Newsreader 400. Botones, navegación y datos en Inter.",
+    body: "Títulos y nombres de producto en Playfair Display 400. Botones, navegación y datos en Montserrat.",
   },
   {
     title: "El movimiento responde",

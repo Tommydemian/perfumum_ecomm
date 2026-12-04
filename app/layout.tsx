@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es-AR"
-      className={`${inter.variable} ${newsreader.variable} h-full`}
+      className={`${montserrat.variable} ${playfair.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
